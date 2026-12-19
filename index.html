@@ -3,30 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ENS Developer · Oyunlar ve uygulamalar</title>
-  <meta name="description" content="ENS Developer: kışı seven bir geliştiricinin oyunları, telefon uygulamaları, Minecraft modu, Windows araçları ve kar yağan web sayfaları.">
-  <meta name="theme-color" content="#060c1d">
-  <meta property="og:title" content="ENS Developer">
+  <title>Winter Developer · Oyunlar ve uygulamalar</title>
+  <meta name="description" content="Winter Developer: kışı seven bir geliştiricinin oyunları, telefon uygulamaları, Minecraft modu, Windows araçları ve kar yağan web sayfaları.">
+  <meta name="theme-color" content="#f1f6f8">
+  <meta property="og:title" content="Winter Developer">
   <meta property="og:description" content="Türk masallarından, kıştan ve Nardugan'dan ilham alan oyunlar ve uygulamalar.">
   <meta property="og:image" content="ayaz-feneri/kapak.png">
   <link rel="icon" href="ayaz-feneri/icons/icon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="ortak.css?v=4">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="ortak.css?v=5">
   <link rel="stylesheet" href="/duyuru.css">
   <script>document.documentElement.classList.add("js");</script>
   <style>
     /* ---------- Giriş animasyonu ---------- */
-    #giris { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; cursor: pointer; background: radial-gradient(900px 520px at 50% 42%, #142c5a, #040914 72%); transition: opacity .9s ease, visibility .9s, transform 1.1s var(--yumusak); }
+    #giris { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; cursor: pointer; background: radial-gradient(900px 520px at 50% 42%, #ffffff, #dcebf1 72%); transition: opacity .9s ease, visibility .9s, transform 1.1s var(--yumusak); }
     #giris.bitti { opacity: 0; visibility: hidden; transform: scale(1.08); }
     #giris canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .giris-alt { position: absolute; left: 0; right: 0; top: calc(50% + 84px); text-align: center; pointer-events: none; }
-    .giris-alt b { display: block; font-family: var(--yazi-baslik); font-size: clamp(.9rem, 2.6vw, 1.2rem); letter-spacing: .55em; padding-left: .55em; font-weight: 700; color: var(--buz); text-shadow: 0 0 18px rgba(0, 217, 255, .7); opacity: 0; transform: translateY(10px); transition: opacity .8s, transform .8s var(--yumusak), letter-spacing 1.4s var(--yumusak); }
+    .giris-alt b { display: block; font-family: var(--yazi-baslik); font-size: clamp(.9rem, 2.6vw, 1.2rem); letter-spacing: .55em; padding-left: .55em; font-weight: 700; color: var(--buz);  opacity: 0; transform: translateY(10px); transition: opacity .8s, transform .8s var(--yumusak), letter-spacing 1.4s var(--yumusak); }
     .giris-alt span { display: block; margin-top: 12px; color: var(--soluk); opacity: 0; transition: opacity .8s .35s; }
     .giris-alt.gorun b { opacity: 1; transform: none; letter-spacing: .4em; }
     .giris-alt.gorun span { opacity: 1; }
-    .giris-gec { position: absolute; right: 18px; bottom: 18px; font: inherit; font-size: .82rem; color: var(--soluk); background: rgba(255, 255, 255, .06); border: 1px solid var(--cizgi); border-radius: 99px; padding: 7px 15px; cursor: pointer; }
+    .giris-gec { position: absolute; right: 18px; bottom: 18px; font: inherit; font-size: .82rem; color: var(--soluk); background: #fff; border: 1px solid var(--cizgi); border-radius: 99px; padding: 7px 15px; cursor: pointer; }
     .giris-gec:hover { color: var(--metin); }
 
     /* Sayfa açılış sırası */
@@ -34,7 +32,7 @@
     .acildi .ac { opacity: 1; transform: none; transition: opacity .9s var(--yumusak), transform .9s var(--yumusak); transition-delay: calc(var(--s, 0) * 120ms + 150ms); }
 
     /* ---------- Kahraman bölümü ---------- */
-    .kahraman { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 56px 0 30px; min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); }
+    .kahraman { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 56px var(--kenar) 30px; min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); }
     .rozet-canli { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--metin); font-size: .88rem; padding: 7px 14px 7px 12px; border-radius: 99px; background: rgba(61, 220, 132, .08); border: 1px solid rgba(61, 220, 132, .3); transition: background .2s; }
     .rozet-canli:hover { background: rgba(61, 220, 132, .16); }
     .rozet-canli i { width: 8px; height: 8px; border-radius: 50%; background: var(--android); animation: nabiz 2s infinite; }
@@ -45,9 +43,9 @@
     .kahraman h1 .harf { display: inline-block; }
     .js .kahraman h1 .harf { opacity: 0; transform: translateY(-.6em) rotate(-12deg); filter: blur(8px); }
     .acildi .kahraman h1 .harf { opacity: 1; transform: none; filter: none; transition: opacity .6s, transform .9s cubic-bezier(.3, 1.6, .5, 1), filter .6s; transition-delay: calc(var(--h) * 38ms + 250ms); }
-    .kahraman h1 .isil { color: var(--buz); text-shadow: 0 0 34px rgba(0, 217, 255, .45); }
+    .kahraman h1 .isil { color: var(--buz);  }
     .acildi .kahraman h1 .isil .harf { animation: harfIsil 4.5s ease-in-out infinite; animation-delay: calc(var(--h) * 90ms + 1.6s); }
-    @keyframes harfIsil { 0%, 70%, 100% { color: var(--buz); } 80% { color: #fff; text-shadow: 0 0 24px #fff, 0 0 40px var(--buz); } }
+    @keyframes harfIsil { 0%, 70%, 100% { color: var(--buz); } 80% { color: #8cc4da; } }
     @keyframes isilti { to { background-position: -250% 0; } }
 
     .donen { margin-top: 22px; font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-family: var(--yazi-baslik); font-weight: 600; color: var(--soluk); min-height: 1.5em; }
@@ -85,7 +83,7 @@
     .nardugan-yazi p { margin-top: 12px; font-size: .92rem; color: rgba(255, 255, 255, .85); max-width: 300px; }
 
     /* ---------- Kayan bant ---------- */
-    .bant { position: relative; z-index: 2; overflow: hidden; border-block: 1px solid var(--cizgi); background: rgba(10, 20, 48, .55); padding: 16px 0; margin-top: 30px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .bant { position: relative; z-index: 2; overflow: hidden; border-block: 1px solid var(--cizgi); background: #e2eef3; padding: 16px 0; margin-top: 30px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
     .bant-ic { display: flex; gap: 40px; width: max-content; animation: bant 38s linear infinite; }
     .bant:hover .bant-ic { animation-play-state: paused; }
     .bant span { font-family: var(--yazi-baslik); font-weight: 700; font-size: 1.15rem; color: var(--soluk); white-space: nowrap; display: flex; align-items: center; gap: 40px; }
@@ -127,15 +125,15 @@
     .suzgec { position: sticky; top: 68px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0; margin-bottom: 6px; }
     .suzgec::before { content: ""; position: absolute; inset: 0 calc(var(--kenar) * -1); background: rgba(6, 12, 29, .8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: -1; opacity: 0; transition: opacity .3s; }
     .suzgec.yapisti::before { opacity: 1; }
-    .cipler { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(255, 255, 255, .05); border: 1px solid var(--cizgi); }
-    .cip-isik { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 99px; background: linear-gradient(135deg, var(--buz), #5aa8ff); box-shadow: 0 6px 20px -6px rgba(0, 217, 255, .7); transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), width .45s cubic-bezier(.3, 1.3, .5, 1); z-index: 0; }
+    .cipler { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: #fff; border: 1px solid var(--cizgi); }
+    .cip-isik { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 99px; background: #1d374a; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), width .45s cubic-bezier(.3, 1.3, .5, 1); z-index: 0; }
     .cip { position: relative; z-index: 1; font: inherit; font-size: .9rem; font-weight: 500; color: var(--soluk); background: none; border: 0; padding: 8px 14px; border-radius: 99px; cursor: pointer; transition: color .3s; white-space: nowrap; }
     .cip:hover { color: var(--metin); }
     .cip span { margin-left: 5px; opacity: .65; font-variant-numeric: tabular-nums; }
-    .cip[aria-pressed="true"] { color: #031424; font-weight: 600; }
+    .cip[aria-pressed="true"] { color: #f0f7f9; font-weight: 600; }
     .arama { margin-left: auto; position: relative; }
     .arama svg { position: absolute; left: 13px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--soluk); pointer-events: none; transition: color .2s, transform .3s; }
-    .arama input { font: inherit; font-size: .92rem; color: var(--metin); background: rgba(255, 255, 255, .05); border: 1px solid var(--cizgi); border-radius: 99px; padding: 10px 16px 10px 38px; width: 230px; transition: width .4s var(--yumusak), border-color .2s, box-shadow .3s; }
+    .arama input { font: inherit; font-size: .92rem; color: var(--metin); background: #fff; border: 1px solid var(--cizgi); border-radius: 99px; padding: 10px 16px 10px 38px; width: 230px; transition: width .4s var(--yumusak), border-color .2s, box-shadow .3s; }
     .arama input::placeholder { color: var(--soluk); }
     .arama input:focus { outline: none; border-color: var(--buz); width: 280px; box-shadow: 0 0 0 4px rgba(0, 217, 255, .15); }
     .arama input:focus + svg, .arama:focus-within svg { color: var(--buz); transform: rotate(-12deg) scale(1.1); }
@@ -244,15 +242,15 @@
 
   <header class="ust">
     <div class="sar">
-      <a class="logo" href="./" aria-label="ENS Developer ana sayfa">
+      <a class="logo" href="/" aria-label="Winter Developer ana sayfa">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l2.7-.7-.9-2.6M20 13.5l-2.7.7.9 2.6M4 13.5l2.7.7-.9 2.6M20 10.5l-2.7-.7.9-2.6"/></svg>
-        ENS <span>DEVELOPER</span>
+        WINTER <span>DEVELOPER</span>
       </a>
       <nav class="menu" aria-label="Ana menü">
-        <a href="#projeler">Projeler</a>
+        <a href="/projeler.html">Projeler</a>
         <a href="oyunlar.html">Oyunlar</a>
         <a href="hakkımda.html">Hakkımda</a>
-        <a href="#iletisim">İletişim</a>
+        <a href="/#ai">Winter AI</a>
         <a href="https://github.com/Enskygr234">GitHub</a>
       </nav>
     </div>
@@ -425,7 +423,7 @@
 
   <footer class="alt-bilgi">
     <div class="sar">
-      <span>© 2025–<span data-yil>2026</span> ENS Developer</span>
+      <span>© 2025–<span data-yil>2026</span> Winter Developer</span>
       <span>❄️ Kış gelir, kod yazılır.</span>
       <a class="sag" href="#">Başa dön ↑</a>
     </div>

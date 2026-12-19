@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hakkımda · ENS Developer</title>
-  <meta name="description" content="ENS Developer hakkında: kışı seven, Türk masallarından ilham alan oyunlar ve uygulamalar yapan bir geliştirici.">
-  <meta name="theme-color" content="#060c1d">
+  <title>Hakkımda · Winter Developer</title>
+  <meta name="description" content="Winter Developer hakkında: kışı seven, Türk masallarından ilham alan oyunlar ve uygulamalar yapan bir geliştirici.">
+  <meta name="theme-color" content="#f1f6f8">
   <link rel="icon" href="ayaz-feneri/icons/icon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="ortak.css?v=4">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="ortak.css?v=5">
   <link rel="stylesheet" href="/duyuru.css">
   <script>document.documentElement.classList.add("js");</script>
   <style>
@@ -41,6 +39,7 @@
     .iletisim h2 { margin: 0; color: #fff; }
     .iletisim p { color: #c4cde6; margin-top: 6px; }
     .iletisim .dugmeler { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .iletisim .dugme.fener { background: #c2e9f3; color: #19364a; } .iletisim .dugme.fener:hover { background: #e0f5fa; }
     .iletisim .dugme:not(.fener) { background: transparent; color: #eef2fb; border-color: rgba(255, 255, 255, .25); }
 
     @media (max-width: 860px) {
@@ -48,16 +47,16 @@
       .ikili { grid-template-columns: 1fr; gap: 40px; }
       .iletisim .dugmeler { margin-left: 0; }
     }
-    .bas h1 .isil { background: linear-gradient(100deg, #bfeaff 10%, var(--buz) 40%, #fff 50%, var(--buz) 60%, #bfeaff 90%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: isilti 6s linear infinite; }
+    .bas h1 .isil { color: var(--buz); }
     @keyframes isilti { to { background-position: -250% 0; } }
     .el { display: inline-block; transform-origin: 70% 70%; animation: salla 2.5s ease-in-out infinite; }
     @keyframes salla { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
     .rakamlar div { background: var(--yuzey-dolu); transition: background .3s; }
-    .rakamlar div:hover { background: #16264f; }
-    .rakamlar b { color: var(--metin); text-shadow: 0 0 24px rgba(0, 217, 255, .35); }
+    .rakamlar div:hover { background: #edf5f8; }
+    .rakamlar b { color: var(--metin);  }
     .araclar span { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), border-color .2s, color .2s; }
     .araclar span:hover { transform: translateY(-3px) rotate(-3deg); border-color: var(--buz); color: var(--buz); }
-    .iletisim { position: relative; background: linear-gradient(140deg, rgba(255, 181, 71, .18), rgba(18, 32, 66, .7) 60%) !important; border: 1px solid rgba(255, 181, 71, .3); backdrop-filter: blur(8px); }
+    .iletisim { position: relative; background: #1d374a !important; border: 0; }
   </style>
 </head>
 <body>
@@ -66,15 +65,15 @@
 
   <header class="ust">
     <div class="sar">
-      <a class="logo" href="./" aria-label="ENS Developer ana sayfa">
+      <a class="logo" href="/" aria-label="Winter Developer ana sayfa">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l2.7-.7-.9-2.6M20 13.5l-2.7.7.9 2.6M4 13.5l2.7.7-.9 2.6M20 10.5l-2.7-.7.9-2.6"/></svg>
-        ENS <span>DEVELOPER</span>
+        WINTER <span>DEVELOPER</span>
       </a>
       <nav class="menu" aria-label="Ana menü">
-        <a href="./#projeler">Projeler</a>
+        <a href="/projeler.html">Projeler</a>
         <a href="oyunlar.html">Oyunlar</a>
         <a href="hakkımda.html" aria-current="page">Hakkımda</a>
-        <a href="#iletisim">İletişim</a>
+        <a href="/#ai">Winter AI</a>
         <a href="https://github.com/Enskygr234">GitHub</a>
       </nav>
     </div>
@@ -125,7 +124,7 @@
 
   <footer class="alt-bilgi">
     <div class="sar">
-      <span>© 2025–<span data-yil>2026</span> ENS Developer</span>
+      <span>© 2025–<span data-yil>2026</span> Winter Developer</span>
       <span>Kış gelir, kod yazılır.</span>
       <a class="sag" href="./">Ana sayfa</a>
     </div>

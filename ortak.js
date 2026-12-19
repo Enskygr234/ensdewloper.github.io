@@ -143,7 +143,7 @@
         if (k.y > h + 8) Object.assign(k, yeniTane(false));
         if (k.y < -20) k.y = h + 5;
         if (k.x < -10) k.x = w + 10; else if (k.x > w + 10) k.x = -10;
-        x.fillStyle = `rgba(255,255,255,${.25 + k.z * .6})`;
+        x.fillStyle = `rgba(120,172,197,${.2 + k.z * .45})`;
         x.beginPath(); x.arc(k.x, k.y, k.r, 0, 6.283); x.fill();
       }
       requestAnimationFrame(ciz);
